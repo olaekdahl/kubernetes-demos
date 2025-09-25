@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: demo
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh","-c","while true; do echo \"$DEMO_MESSAGE\"; sleep 3; done"]
+    env:
+    - name: DEMO_MESSAGE
+      valueFrom:
+        configMapKeyRef:
+          name: demo-config
+          key: message
+    - name: DEMO_SECRET
+      valueFrom:
+        secretKeyRef:
+          name: demo-secret
+          key: password
